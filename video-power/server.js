@@ -2,6 +2,7 @@ import http from "node:http";
 
 const PORT = Number(process.env.PORT || 10000);
 const API_KEY = process.env.GEMINI_API_KEY;
+const MAGIC_HOUR_API_KEY = process.env.MAGIC_HOUR_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://sheru-ai-video-power.onrender.com";
 
@@ -42,7 +43,46 @@ async function main(req,res) {
   if(req.method==="OPTIONS"){ res.writeHead(204); res.end(); return; }
   const path=new URL(req.url,"http://localhost").pathname;
   if(req.method==="GET" && path==="/api/health"){
-    send(res,200,{ok:true,service:"SHERU AI VIDEO STUDIO",geminiConfigured:Boolean(API_KEY),model:MODEL,agents:1});
+    send(res,200,{ok:true,service:"SHERU AI VIDEO STUDIO",geminiConfigured:Boolean(API_KEY),videoConfigured:Boolean(MAGIC_HOUR_API_KEY),model:MODEL,agents:1});
+    return;
+  }
+  if(req.method==="POST" && path==="/api/create-ai-video"){
+    if(!MAGIC_HOUR_API_KEY){ send(res,503,{error:"Magic Hour is not connected. Add MAGIC_HOUR_API_KEY in Render Environment settings."}); return; }
+    let input;
+    try { input=await readBody(req); } catch(e) { send(res,400,{error:e.message}); return; }
+    const prompt=String(input.prompt||"").trim().slice(0,1800);
+    if(prompt.length<10){ send(res,400,{error:"A detailed video prompt is required."}); return; }
+    const seconds=Math.min(10,Math.max(3,Number(input.seconds)||5));
+    const aspect=String(input.aspect_ratio||"9:16")==="16:9"?"16:9":"9:16";
+    try {
+      const response=await fetch("https://api.magichour.ai/v1/text-to-video",{
+        method:"POST",
+        headers:{"Authorization":"Bearer "+MAGIC_HOUR_API_KEY,"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({end_seconds:seconds,aspect_ratio:aspect,style:{prompt},name:"SHERU AI generated video",model:"ltx-2.5",resolution:"480p",audio:true}),
+        signal:AbortSignal.timeout(60000)
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data?.message||data?.error?.message||("Magic Hour request failed ("+response.status+"). Check API credits and key permissions."));
+      if(!data.id) throw new Error("Magic Hour did not return a video project ID.");
+      send(res,202,{ok:true,id:data.id,status:"queued",credits_charged:data.credits_charged??null,message:"Video generation queued."});
+    } catch(e) { send(res,502,{error:"Video generation could not start: "+e.message}); }
+    return;
+  }
+  if(req.method==="GET" && path.startsWith("/api/ai-video-status/")){
+    if(!MAGIC_HOUR_API_KEY){ send(res,503,{error:"Magic Hour is not connected."}); return; }
+    const id=path.slice("/api/ai-video-status/".length);
+    if(!/^[A-Za-z0-9_-]{5,100}$/.test(id)){ send(res,400,{error:"Invalid video project ID."}); return; }
+    try {
+      const response=await fetch("https://api.magichour.ai/v1/video-projects/"+encodeURIComponent(id),{
+        headers:{"Authorization":"Bearer "+MAGIC_HOUR_API_KEY,"Accept":"application/json"},
+        signal:AbortSignal.timeout(30000)
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data?.message||data?.error?.message||("Status check failed ("+response.status+")."));
+      const downloads=Array.isArray(data.downloads)?data.downloads:[];
+      const download=data.download?.url||downloads[0]?.url||null;
+      send(res,200,{ok:true,id:data.id,status:data.status||"queued",download,error:data.error?.message||null,credits_charged:data.credits_charged??null});
+    } catch(e) { send(res,502,{error:"Could not check video status: "+e.message}); }
     return;
   }
   if(req.method!=="POST" || path!=="/api/create-video-plan"){ send(res,404,{error:"Route not found"}); return; }
