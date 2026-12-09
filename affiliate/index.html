@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERU AI Affiliate Portal</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f33;--line:#293b55;--txt:#f3f6ff;--muted:#a7b4c9;--green:#72e3b0;--blue:#86b7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#101c31,#080e18 60%);color:var(--txt);font:15px/1.5 Arial,sans-serif}header{padding:28px max(20px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#0c1524}h1{margin:0;font-size:28px}header p{color:var(--muted);margin:6px 0 0}.wrap{max-width:1100px;margin:auto;padding:24px 18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px}.section{margin-top:24px}.section h2{font-size:20px}.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.offer h3{margin:4px 0}.tag{color:var(--green);font-size:12px;font-weight:bold;text-transform:uppercase}.btn{display:inline-block;border:0;border-radius:10px;background:var(--green);color:#082017;padding:11px 15px;font-weight:bold;cursor:pointer;text-decoration:none}.btn.secondary{background:#263a56;color:var(--txt)}input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0b1422;color:var(--txt);margin:6px 0 12px}label{font-size:13px;color:var(--muted)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{border-left:3px solid #e6bd68;padding:10px 13px;background:#292416;color:#f7e5b6;border-radius:7px;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap}footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><h1>🦁 SHERU AI Affiliate Portal</h1><p>Share approved offers. Track your clicks. Monitor your reported commissions.</p></header>
+<main class="wrap">
+<div class="stats">
+<div class="card stat"><small>Tracked clicks on this device</small><strong id="clicks">0</strong></div>
+<div class="card stat"><small>Confirmed commission entered</small><strong id="earned">₹0.00</strong></div>
+<div class="card stat"><small>Active affiliate links</small><strong id="active">0</strong></div>
+</div>
+<section class="section"><h2>Partner offers</h2><p class="muted">Add your own approved affiliate URLs below. The portal does not create affiliate approval or track purchases inside partner apps.</p>
+<div class="offers">
+<article class="card offer"><div class="tag">Food delivery</div><h3>Swiggy</h3><p class="muted">Add an approved Swiggy campaign link.</p><label for="swiggy">Your affiliate URL</label><input id="swiggy" type="url" placeholder="Paste approved link https://..."><button class="btn" onclick="saveLink('swiggy')">Save link</button> <button class="btn secondary" onclick="visit('swiggy')">Open offer</button></article>
+<article class="card offer"><div class="tag">Food delivery</div><h3>Zomato</h3><p class="muted">Add an approved Zomato campaign link.</p><label for="zomato">Your affiliate URL</label><input id="zomato" type="url" placeholder="Paste approved link https://..."><button class="btn" onclick="saveLink('zomato')">Save link</button> <button class="btn secondary" onclick="visit('zomato')">Open offer</button></article>
+<article class="card offer"><div class="tag">Shopping</div><h3>Other partner</h3><p class="muted">Use an affiliate link from a network you have joined.</p><label for="other">Partner name</label><input id="otherName" type="text" placeholder="Partner name"><label for="other">Your affiliate URL</label><input id="other" type="url" placeholder="Paste approved link https://..."><button class="btn" onclick="saveLink('other')">Save link</button> <button class="btn secondary" onclick="visit('other')">Open offer</button></article>
+</div></section>
+<section class="section panel"><h2>Earnings tracker</h2><p class="muted">Enter commissions shown in your affiliate network dashboard. This is a personal record, not live partner data.</p><div class="row"><div><label for="commission">Confirmed commission amount (₹)</label><input id="commission" type="number" min="0" step="0.01" placeholder="0.00"></div><div style="display:flex;align-items:end"><button class="btn" onclick="addCommission()">Add confirmed commission</button></div></div><div class="actions"><button class="btn secondary" onclick="resetClicks()">Reset click counter</button></div><p id="msg" class="muted" aria-live="polite"></p></section>
+<section class="section notice"><b>Important:</b> ₹0 setup does not mean guaranteed income. Apply directly to legitimate affiliate programmes and use only links they approve. Click counts are stored in this browser only; they do not prove orders or commissions. Never pay a joining fee to an unknown agent or share OTP, UPI PIN or passwords.</section>
+</main><footer>SHERU AI • Independent affiliate-link organizer • Not affiliated with Swiggy or Zomato</footer>
+<script>
+const keys=['swiggy','zomato','other'];let data=JSON.parse(localStorage.getItem('sheruAffiliate')||'{"links":{},"clicks":0,"earned":0}');
+function persist(){localStorage.setItem('sheruAffiliate',JSON.stringify(data));render()}
+function safeUrl(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:null}catch{return null}}
+function saveLink(k){const el=document.getElementById(k),u=safeUrl(el.value.trim());if(!u){document.getElementById('msg').textContent='Please enter a valid HTTPS affiliate link.';return}data.links[k]=u;if(k==='other')data.otherName=document.getElementById('otherName').value.trim();persist();document.getElementById('msg').textContent='Affiliate link saved on this device.'}
+function visit(k){const u=data.links[k];if(!u){document.getElementById('msg').textContent='Save an approved affiliate link first.';return}data.clicks++;persist();window.open(u,'_blank','noopener,noreferrer')}
+function addCommission(){const n=Number(document.getElementById('commission').value);if(!Number.isFinite(n)||n<=0){document.getElementById('msg').textContent='Enter a commission amount greater than zero.';return}data.earned+=n;document.getElementById('commission').value='';persist();document.getElementById('msg').textContent='Commission added to your local record.'}
+function resetClicks(){if(confirm('Reset the local click counter?')){data.clicks=0;persist()}}
+function render(){document.getElementById('clicks').textContent=data.clicks;document.getElementById('earned').textContent='₹'+data.earned.toFixed(2);document.getElementById('active').textContent=keys.filter(k=>data.links[k]).length;keys.forEach(k=>{const el=document.getElementById(k);if(el&&data.links[k]&&el!==document.activeElement)el.value=data.links[k]});if(data.otherName)document.getElementById('otherName').value=data.otherName}
+render();
+</script>
+</body></html>
