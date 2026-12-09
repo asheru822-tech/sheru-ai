@@ -1,92 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Shop useful product finds across electronics, fashion, groceries and home essentials at SHERU AI.">
-<meta name="theme-color" content="#111827">
-<title>SHERU AI — Discover useful products</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152f">
+<meta name="description" content="SHERU Lucky Play — free casual games, quizzes and memory challenges. No deposits, betting or cash prizes.">
+<title>SHERU Lucky Play — Free Games</title>
 <style>
-:root{--ink:#172033;--muted:#647084;--brand:#5b4bdb;--brand2:#16b8a6;--bg:#f6f7fb;--card:#fff;--line:#e7eaf1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}
-header{background:#111827;color:white;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:1.35rem;font-weight:900;letter-spacing:.5px;text-decoration:none}.logo span{color:#5eead4}.navlinks{display:flex;gap:20px}.navlinks a{color:#e5e7eb;text-decoration:none;font-size:.94rem}.hero{background:radial-gradient(circle at 85% 20%,#4f46e5 0,transparent 35%),linear-gradient(120deg,#111827,#24235c);color:#fff;padding:58px 0 52px}.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:28px}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:1.6px;font-weight:850;color:#5eead4}.hero h1{font-size:clamp(2.25rem,6vw,4.3rem);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.hero p{color:#d8def0;max-width:610px;font-size:1.08rem}.hero-art{background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #ffffff2b;border-radius:28px;padding:24px;text-align:center}.hero-art .big{font-size:5rem}.hero-art strong{display:block;font-size:1.1rem}.hero-art small{color:#d8def0}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;background:var(--brand);color:white;text-decoration:none;font-weight:800;cursor:pointer}.btn.light{background:white;color:#24235c}.btn.teal{background:var(--brand2);color:#062b2a}.section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:3px 0}.muted{color:var(--muted)}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 20px}.search{flex:1;min-width:220px;border:1px solid var(--line);background:white;border-radius:12px;padding:13px 15px;font:inherit;outline-color:var(--brand)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:#3c4658;border-radius:999px;padding:10px 15px;font-weight:750;cursor:pointer}.filter.active{background:#24235c;color:white;border-color:#24235c}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203312}.product-art{height:142px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,#eef2ff,#e0f2fe)}.product:nth-child(3n+2) .product-art{background:linear-gradient(135deg,#fce7f3,#ffedd5)}.product:nth-child(3n) .product-art{background:linear-gradient(135deg,#dcfce7,#ccfbf1)}.product-body{padding:15px;display:flex;flex-direction:column;flex:1}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.7px;font-weight:850;color:var(--brand)}.product h3{font-size:1rem;line-height:1.3;margin:7px 0}.product p{font-size:.88rem;color:var(--muted);margin:0 0 14px;flex:1}.product .btn{width:100%;font-size:.9rem;padding:10px}.count{font-size:.88rem;color:var(--muted)}.empty{background:white;border:1px dashed #cbd2e1;padding:28px;border-radius:16px;text-align:center;color:var(--muted);grid-column:1/-1}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer}.category .emoji{font-size:2rem}.category strong{display:block;margin-top:7px}.category span:last-child{font-size:.84rem;color:var(--muted)}
-.info{background:#111827;color:white;border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.info p{color:#cbd5e1;margin-bottom:0}.notice{font-size:.83rem;color:#667085;background:#eef0f6;padding:16px;border-radius:12px}
-footer{background:#111827;color:#e5e7eb;padding:30px 0;margin-top:35px}footer p{color:#aeb8ca;font-size:.88rem;margin:5px 0}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr .65fr}}
-@media(max-width:600px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:14px;flex-wrap:wrap}.hero{padding:42px 0}.hero-grid{grid-template-columns:1fr}.hero-art{display:none}.grid{gap:11px}.product-art{height:112px}.product-body{padding:12px}.section{padding:32px 0}.section-head{align-items:flex-start;flex-direction:column}.info{align-items:flex-start;flex-direction:column}}
+:root{--bg:#0d1228;--panel:#171e3d;--panel2:#20294f;--ink:#f5f7ff;--muted:#b8c1df;--a:#8b7bff;--b:#43dfc2;--line:#303b68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#29316b 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1080px,92%);margin:auto}header{border-bottom:1px solid #ffffff18;background:#0d1228eF;position:sticky;top:0;z-index:5}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:950;font-size:1.25rem;text-decoration:none;color:white}.brand span{color:var(--b)}nav{display:flex;gap:18px}nav a{color:#e2e7ff;text-decoration:none;font-size:.92rem}.hero{padding:55px 0 38px;text-align:center}.tag{display:inline-block;border:1px solid #ffffff30;background:#ffffff10;border-radius:99px;padding:6px 12px;color:var(--b);font-size:.78rem;font-weight:850;letter-spacing:1px;text-transform:uppercase}.hero h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.04;letter-spacing:-1.8px;margin:17px 0 12px}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:1.06rem}.hero .cta{display:inline-block;margin-top:22px;background:var(--b);color:#082b2a;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:900}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}.stat{background:#ffffff0c;border:1px solid #ffffff18;border-radius:12px;padding:10px 16px;color:var(--muted);font-size:.9rem}.stat strong{color:white}.section{padding:28px 0 42px}.section h2{font-size:1.8rem;margin:0 0 5px}.muted{color:var(--muted)}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.game-card,.playbox{background:linear-gradient(150deg,var(--panel),#141a35);border:1px solid var(--line);border-radius:19px;padding:20px}.game-icon{font-size:2.5rem}.game-card h3{margin:9px 0 4px}.game-card p{color:var(--muted);font-size:.92rem;min-height:48px}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--a);color:white;font:inherit;font-weight:850;cursor:pointer}.btn.alt{background:var(--b);color:#082b2a}.btn:disabled{opacity:.5;cursor:not-allowed}.playbox{margin-top:18px;display:none}.playbox.active{display:block}.playhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.playhead h3{margin:0}.close{background:transparent;border:1px solid var(--line);color:white;border-radius:9px;padding:7px 11px;cursor:pointer}.question{font-size:1.25rem;font-weight:800;margin:20px 0}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answer{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:12px;padding:13px;text-align:left;cursor:pointer;font:inherit}.answer:hover{border-color:var(--a)}.feedback{margin-top:14px;color:var(--b);font-weight:800;min-height:25px}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(55px,85px));gap:9px;margin:18px 0}.tile{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:white;font-size:1.8rem;cursor:pointer}.tile.open,.tile.matched{background:#26345e;border-color:var(--b)}.tile.matched{opacity:.55}.number-row{display:flex;gap:9px;flex-wrap:wrap}.number-row button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:white;font-size:1rem;font-weight:900;cursor:pointer}.number-row button:disabled{opacity:.4}.scoreline{color:var(--muted);font-size:.9rem;margin-top:10px}.rules{background:#fff1c21a;border:1px solid #f6d77a55;color:#f8e8b5;border-radius:14px;padding:15px;font-size:.88rem}.foot{border-top:1px solid #ffffff1c;padding:25px 0 35px;color:var(--muted);font-size:.85rem}.foot strong{color:white}
+@media(max-width:760px){.games{grid-template-columns:1fr}.hero{padding-top:40px}.nav{align-items:flex-start;flex-direction:column;padding:13px 0}nav{gap:13px;flex-wrap:wrap}.answers{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">SHERU <span>AI</span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#">SHERU <span>LUCKY PLAY</span></a><nav><a href="#games">Games</a><a href="#rules">How to play</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Welcome to SHERU AI</div><h1>Find useful things. Shop smarter.</h1><p>Discover hand-picked product ideas across electronics, fashion, groceries and home essentials. Search, explore and shop through trusted shopping partners.</p><a class="btn teal" href="#shop">Explore products ↓</a></div><div class="hero-art"><div class="big">🛍️</div><strong>Your everyday product finder</strong><small>Four categories · One simple place</small></div></div></section>
-<section class="section" id="categories"><div class="wrap"><div class="eyebrow">Browse by interest</div><h2>Shop categories</h2><p class="muted">Choose a category to see matching products.</p><div class="category-grid">
-<button class="category" data-category="Electronics"><span class="emoji">📱</span><strong>Electronics</strong><span>Gadgets and accessories</span></button>
-<button class="category" data-category="Fashion"><span class="emoji">👕</span><strong>Fashion</strong><span>Clothing and accessories</span></button>
-<button class="category" data-category="Groceries"><span class="emoji">🛒</span><strong>Groceries</strong><span>Everyday essentials</span></button>
-<button class="category" data-category="Home"><span class="emoji">🏠</span><strong>Home & kitchen</strong><span>Useful home products</span></button>
-</div></div></section>
-<section class="section" id="shop"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Explore the catalogue</div><h2>Featured products</h2><p class="muted">Search products or filter by category.</p></div><div class="count" id="count" aria-live="polite"></div></div>
-<div class="tools"><input class="search" id="search" type="search" placeholder="Search products, e.g. earbuds or kitchen..." aria-label="Search products"><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Electronics">Electronics</button><button class="filter" data-filter="Fashion">Fashion</button><button class="filter" data-filter="Groceries">Groceries</button><button class="filter" data-filter="Home">Home</button></div></div>
-<div class="grid" id="products">
-<article class="product" data-category="Electronics" data-name="OnePlus Nord Buds wireless earbuds bluetooth"><div class="product-art">🎧</div><div class="product-body"><span class="tag">Electronics</span><h3>Wireless earbuds</h3><p>Explore Bluetooth earbuds and compare features, seller ratings and warranty.</p><a class="btn" href="https://www.amazon.in/s?k=wireless+earbuds&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Check on Amazon ↗</a></div></article>
-<article class="product" data-category="Electronics" data-name="Samsung USB C charger mobile adapter"><div class="product-art">🔌</div><div class="product-body"><span class="tag">Electronics</span><h3>USB-C phone charger</h3><p>Find compatible fast chargers and check the supported wattage for your device.</p><a class="btn" href="https://www.amazon.in/s?k=Samsung+25W+USB+C+charger&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Check on Amazon ↗</a></div></article>
-<article class="product" data-category="Electronics" data-name="power bank portable battery 20000mah"><div class="product-art">🔋</div><div class="product-body"><span class="tag">Electronics</span><h3>20,000mAh power banks</h3><p>Compare portable chargers, output wattage and device compatibility.</p><a class="btn" href="https://www.amazon.in/s?k=20000mah+power+bank&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Check on Amazon ↗</a></div></article>
-<article class="product" data-category="Electronics" data-name="laptop computer accessories keyboard mouse"><div class="product-art">💻</div><div class="product-body"><span class="tag">Electronics</span><h3>Laptop accessories</h3><p>Browse keyboards, mice, laptop stands and everyday computer add-ons.</p><a class="btn" href="https://www.amazon.in/s?k=laptop+accessories&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Check on Amazon ↗</a></div></article>
-<article class="product" data-category="Fashion" data-name="men t shirts casual clothing"><div class="product-art">👕</div><div class="product-body"><span class="tag">Fashion</span><h3>Men’s casual T-shirts</h3><p>Explore everyday T-shirts in different fits, colours and sizes.</p><a class="btn" href="https://www.amazon.in/s?k=mens+casual+t+shirts&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop fashion ↗</a></div></article>
-<article class="product" data-category="Fashion" data-name="women kurti ethnic wear clothing"><div class="product-art">👗</div><div class="product-body"><span class="tag">Fashion</span><h3>Women’s kurtis</h3><p>Browse casual and everyday kurti styles and check size charts.</p><a class="btn" href="https://www.amazon.in/s?k=womens+kurti&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop fashion ↗</a></div></article>
-<article class="product" data-category="Fashion" data-name="backpack bags travel school"><div class="product-art">🎒</div><div class="product-body"><span class="tag">Fashion</span><h3>Backpacks and bags</h3><p>Compare daily-use backpacks, laptop bags and travel options.</p><a class="btn" href="https://www.amazon.in/s?k=backpacks&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop fashion ↗</a></div></article>
-<article class="product" data-category="Groceries" data-name="dry fruits almonds cashews nuts"><div class="product-art">🥜</div><div class="product-body"><span class="tag">Groceries</span><h3>Dry fruits and nuts</h3><p>Explore packaged almonds, cashews and mixed nuts; check pack size.</p><a class="btn" href="https://www.amazon.in/s?k=dry+fruits+almonds+cashews&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop groceries ↗</a></div></article>
-<article class="product" data-category="Groceries" data-name="tea coffee beverages pantry"><div class="product-art">☕</div><div class="product-body"><span class="tag">Groceries</span><h3>Tea and coffee</h3><p>Browse tea, coffee and pantry beverage choices from listed sellers.</p><a class="btn" href="https://www.amazon.in/s?k=tea+coffee&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop groceries ↗</a></div></article>
-<article class="product" data-category="Groceries" data-name="rice pulses dal pantry staples"><div class="product-art">🌾</div><div class="product-body"><span class="tag">Groceries</span><h3>Rice and pantry staples</h3><p>Compare packaged rice, dals and other pantry essentials.</p><a class="btn" href="https://www.amazon.in/s?k=rice+dal+groceries&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop groceries ↗</a></div></article>
-<article class="product" data-category="Home" data-name="kitchen sink organizer storage rack"><div class="product-art">🍽️</div><div class="product-body"><span class="tag">Home</span><h3>Kitchen organisers</h3><p>Find sink caddies, racks and storage helpers for your kitchen.</p><a class="btn" href="https://www.amazon.in/s?k=kitchen+sink+organizer&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop home ↗</a></div></article>
-<article class="product" data-category="Home" data-name="bedsheets home decor bedding"><div class="product-art">🛏️</div><div class="product-body"><span class="tag">Home</span><h3>Bedsheets and bedding</h3><p>Explore bedsheets and bedding; check dimensions and fabric details.</p><a class="btn" href="https://www.amazon.in/s?k=bedsheets&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop home ↗</a></div></article>
-<article class="product" data-category="Home" data-name="water bottle home kitchen"><div class="product-art">🥤</div><div class="product-body"><span class="tag">Home</span><h3>Reusable water bottles</h3><p>Compare bottles by capacity, material and insulation features.</p><a class="btn" href="https://www.amazon.in/s?k=reusable+water+bottle&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop home ↗</a></div></article>
-<article class="product" data-category="Home" data-name="cleaning tools home supplies"><div class="product-art">🧹</div><div class="product-body"><span class="tag">Home</span><h3>Home cleaning tools</h3><p>Browse mops, brushes and practical household cleaning supplies.</p><a class="btn" href="https://www.amazon.in/s?k=home+cleaning+tools&tag=3527390265908-21" target="_blank" rel="noopener sponsored">Shop home ↗</a></div></article>
+<section class="hero"><div class="wrap"><span class="tag">100% free-to-play fun</span><h1>Play a little.<br>Challenge your mind.</h1><p>Enjoy quick quizzes, memory games and number puzzles. Play for fun and collect points on this device — no money involved.</p><a class="cta" href="#games">Choose a game ↓</a><div class="stats"><div class="stat">Your score: <strong id="totalScore">0</strong></div><div class="stat">Games: <strong>3 free challenges</strong></div><div class="stat">Cost: <strong>₹0</strong></div></div></div></section>
+<section class="section" id="games"><div class="wrap"><h2>Choose your challenge</h2><p class="muted">Tap a game to start. Your points are just a score — they have no cash value.</p>
+<div class="games">
+<article class="game-card"><div class="game-icon">🧠</div><h3>Quick Quiz</h3><p>Answer five general-knowledge questions and test what you know.</p><button class="btn" onclick="startQuiz()">Play quiz</button></article>
+<article class="game-card"><div class="game-icon">🃏</div><h3>Memory Match</h3><p>Find matching emoji pairs using as few moves as possible.</p><button class="btn" onclick="startMemory()">Play memory</button></article>
+<article class="game-card"><div class="game-icon">🔢</div><h3>Number Puzzle</h3><p>Guess the hidden practice number from 1 to 10. No entry fee or prize.</p><button class="btn" onclick="startNumber()">Play puzzle</button></article>
 </div>
+<div class="playbox" id="playbox"><div class="playhead"><h3 id="gameTitle">Game</h3><button class="close" onclick="closeGame()">Close ✕</button></div><div id="gameContent"></div></div>
 </div></section>
-<section class="section" id="about"><div class="wrap"><div class="info"><div><div class="eyebrow">About SHERU AI</div><h2>Useful finds, made easier.</h2><p>We help shoppers discover products and visit partner stores to check the latest listing details.</p></div><a class="btn light" href="#shop">Browse catalogue ↑</a></div><p class="notice" style="margin-top:18px"><strong>Affiliate disclosure:</strong> SHERU AI participates in affiliate marketing. As an Amazon Associate, we may earn from qualifying purchases. When you click a product link, you will be taken to Amazon.in to review the current price, seller, delivery and availability. Prices and stock can change. SHERU AI does not take payment or fulfil orders on this website.</p></div></section>
+<section class="section" id="rules"><div class="wrap"><div class="rules"><strong>Free-play rules:</strong> SHERU Lucky Play is for entertainment only. There are no deposits, wagers, paid entries, cash prizes, withdrawals, redeemable points or betting. Scores are stored only in this browser on this device. Do not share personal, payment or banking information here.</div></div></section>
 </main>
-<footer><div class="wrap"><strong>SHERU AI</strong><p>Discover products across electronics, fashion, groceries and home essentials.</p><p>© <span id="year"></span> SHERU AI</p></div></footer>
+<footer class="foot"><div class="wrap"><strong>SHERU LUCKY PLAY</strong><p>Free casual games for entertainment. Points are virtual scores only and cannot be exchanged for money or goods.</p><p>© <span id="year"></span> SHERU AI</p></div></footer>
 <script>
-const cards=[...document.querySelectorAll('.product')];
-const search=document.getElementById('search');
-const filters=[...document.querySelectorAll('.filter')];
-const count=document.getElementById('count');
-let active='All';
-function render(){
- const term=search.value.trim().toLowerCase();
- let shown=0;
- cards.forEach(card=>{
-  const category=card.dataset.category;
-  const matchesCategory=active==='All'||category===active;
-  const matchesText=(card.dataset.name+' '+card.innerText).toLowerCase().includes(term);
-  const visible=matchesCategory&&matchesText;
-  card.hidden=!visible;
-  if(visible)shown++;
- });
- let empty=document.getElementById('empty');
- if(!shown&&!empty){empty=document.createElement('div');empty.id='empty';empty.className='empty';empty.textContent='No products found. Try another search or category.';document.getElementById('products').appendChild(empty)}
- if(shown&&empty)empty.remove();
- count.textContent=shown+' products shown';
+let total=Number(localStorage.getItem('sheruFunScore')||0);
+function paintScore(){document.getElementById('totalScore').textContent=total}
+function addScore(n){total+=n;localStorage.setItem('sheruFunScore',String(total));paintScore()}
+function panel(title,html){document.getElementById('gameTitle').textContent=title;document.getElementById('gameContent').innerHTML=html;document.getElementById('playbox').classList.add('active');document.getElementById('playbox').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeGame(){document.getElementById('playbox').classList.remove('active')}
+const quiz=[
+{q:'Which planet is known as the Red Planet?',a:['Mars','Venus','Jupiter','Mercury'],c:0},
+{q:'How many days are there in a leap year?',a:['364','365','366','367'],c:2},
+{q:'Which is the largest ocean on Earth?',a:['Indian','Atlantic','Arctic','Pacific'],c:3},
+{q:'What do bees collect from flowers?',a:['Sand','Nectar','Water vapour','Leaves'],c:1},
+{q:'Which language is used to style most web pages?',a:['HTML','CSS','SQL','Python'],c:1}
+];
+let qi=0,qscore=0;
+function startQuiz(){qi=0;qscore=0;showQuestion()}
+function showQuestion(){
+ const q=quiz[qi];
+ panel('Quick Quiz','<div class="scoreline">Question '+(qi+1)+' of 5 · Score '+qscore+'</div><div class="question">'+q.q+'</div><div class="answers">'+q.a.map((a,i)=>'<button class="answer" onclick="answerQuiz('+i+')">'+a+'</button>').join('')+'</div><div class="feedback" id="feedback"></div>');
 }
-filters.forEach(button=>button.addEventListener('click',()=>{
- active=button.dataset.filter;
- filters.forEach(b=>b.classList.toggle('active',b===button));
- document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.category===active));
- render();
-}));
-document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{
- active=button.dataset.category;
- filters.forEach(b=>b.classList.toggle('active',b.dataset.filter===active));
- render();
- document.getElementById('shop').scrollIntoView({behavior:'smooth'});
-}));
-search.addEventListener('input',render);
-document.getElementById('year').textContent=new Date().getFullYear();
-render();
+function answerQuiz(i){
+ const q=quiz[qi];const buttons=[...document.querySelectorAll('.answer')];buttons.forEach(b=>b.disabled=true);
+ if(i===q.c){qscore+=10;document.getElementById('feedback').textContent='Correct! +10 points';}
+ else{document.getElementById('feedback').textContent='Good try! Correct answer: '+q.a[q.c];}
+ const next=document.createElement('button');next.className='btn alt';next.style.marginTop='12px';next.textContent=qi===4?'Finish quiz':'Next question';next.onclick=()=>{qi++;if(qi<5)showQuestion();else{addScore(qscore);panel('Quiz complete','<div class="question">You scored '+qscore+' points!</div><p class="muted">Thanks for playing. Try another challenge.</p><button class="btn" onclick="startQuiz()">Play again</button>')}};document.getElementById('gameContent').appendChild(next);
+}
+let deck=[],first=null,locked=false,moves=0,matches=0;
+function startMemory(){
+ const icons=['🐼','🍉','🚀','🎧','🌟','🐸','🍕','⚽'];deck=[...icons,...icons].sort(()=>Math.random()-.5);first=null;locked=false;moves=0;matches=0;drawMemory();
+}
+function drawMemory(){
+ panel('Memory Match','<div class="scoreline">Moves: <span id="moves">0</span> · Pairs: <span id="pairs">0</span>/8</div><div class="memory-grid">'+deck.map((x,i)=>'<button class="tile" id="tile'+i+'" aria-label="Hidden card" onclick="flipCard('+i+')">?</button>').join('')+'</div><div class="feedback" id="memoryFeedback">Find all eight pairs.</div>');
+}
+function flipCard(i){
+ const el=document.getElementById('tile'+i);if(locked||!el||el.classList.contains('matched')||el.classList.contains('open'))return;
+ el.textContent=deck[i];el.classList.add('open');el.setAttribute('aria-label',deck[i]);
+ if(first===null){first=i;return}
+ moves++;document.getElementById('moves').textContent=moves;
+ if(deck[first]===deck[i]){
+  document.getElementById('tile'+first).classList.add('matched');el.classList.add('matched');matches++;document.getElementById('pairs').textContent=matches;first=null;
+  if(matches===8){const points=Math.max(10,100-moves*3);addScore(points);document.getElementById('memoryFeedback').textContent='All pairs found! +'+points+' points';}
+ }else{
+  const prev=first;first=null;locked=true;setTimeout(()=>{const a=document.getElementById('tile'+prev),b=document.getElementById('tile'+i);if(a&&!a.classList.contains('matched')){a.textContent='?';a.classList.remove('open')}if(b&&!b.classList.contains('matched')){b.textContent='?';b.classList.remove('open')}locked=false},750);
+ }
+}
+let secret=0,tries=0;
+function startNumber(){secret=1+Math.floor(Math.random()*10);tries=0;panel('Number Puzzle','<p class="muted">A practice number from 1 to 10 has been selected. Choose one number.</p><div class="number-row">'+Array.from({length:10},(_,i)=>'<button onclick="guessNumber('+(i+1)+',this)">'+(i+1)+'</button>').join('')+'</div><div class="feedback" id="numberFeedback">You have three tries.</div>')}
+function guessNumber(n,button){
+ if(tries>=3)return;tries++;button.disabled=true;
+ const msg=document.getElementById('numberFeedback');
+ if(n===secret){addScore(15);msg.textContent='You found it! +15 points. The number was '+secret+'.';document.querySelectorAll('.number-row button').forEach(b=>b.disabled=true);return}
+ if(tries===3){msg.textContent='Round over. The practice number was '+secret+'. Try again!';document.querySelectorAll('.number-row button').forEach(b=>b.disabled=true);return}
+ msg.textContent=(n<secret?'Try a higher number.':'Try a lower number.')+' '+(3-tries)+' tries left.';
+}
+document.getElementById('year').textContent=new Date().getFullYear();paintScore();
 </script>
-</body>
-</html>
+</body></html>
