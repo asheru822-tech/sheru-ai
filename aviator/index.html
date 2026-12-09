@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERU AI Aviator Analyzer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#141f30;--line:#293a52;--text:#f2f6ff;--muted:#9eacc2;--accent:#73e0b2;--warn:#f6d27b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#183047 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+header{padding:18px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);background:#0c1420;font-size:21px;font-weight:900;letter-spacing:.5px}header span{color:var(--accent)}
+main{max-width:1050px;margin:30px auto;padding:0 18px 50px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px}.muted{color:var(--muted)}.warning{padding:14px;border:1px solid #6b5729;background:#2b2517;color:#f8e6b2;border-radius:12px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:rgba(20,31,48,.94);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.panel h2{font-size:19px;margin:0 0 5px}label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}
+input,textarea{width:100%;background:#0b1421;color:var(--text);border:1px solid #344861;border-radius:9px;padding:11px;font:inherit}textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:9px;background:var(--accent);color:#092017;font-weight:800;padding:11px 15px;margin:10px 7px 0 0;cursor:pointer}button.secondary{background:#26384e;color:#eaf2ff;border:1px solid #40536c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0c1624;border:1px solid var(--line);padding:13px;border-radius:11px}.stat strong{display:block;font-size:24px;color:var(--accent)}.stat small{color:var(--muted)}
+.result{background:#0c1624;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;overflow-wrap:anywhere;min-height:42px}.history{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{background:#203047;border:1px solid #3b506d;border-radius:8px;padding:5px 9px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header>SHERU <span>AI</span> · AVIATOR ANALYZER</header>
+<main>
+<h1>Understand the history.<br><span style="color:var(--accent)">Don't trust a guaranteed prediction.</span></h1>
+<p class="muted">A free personal analysis tool for recording completed rounds and checking a revealed server seed against its SHA-256 commitment.</p>
+<div class="warning"><strong>Important:</strong> This tool does not connect to 55Club, read live bets, predict the next multiplier, place bets, or generate earnings. Aviator outcomes are not reliably predictable from previous multipliers. No 90% accuracy or profit is promised. Never enter your account password, OTP, payment details, or private login information.</div>
+<div class="grid">
+<section class="panel">
+<h2>1. Record completed multipliers</h2><p class="muted">Enter only results you have already seen. One multiplier per line or separated by commas.</p>
+<label for="rounds">Past round results (example: 1.24, 2.10, 1.03)</label>
+<textarea id="rounds" placeholder="1.24&#10;2.10&#10;1.03&#10;4.50"></textarea>
+<button id="analyze">Analyse history</button><button class="secondary" id="clear">Clear history</button>
+<div class="stats"><div class="stat"><strong id="count">0</strong><small>Rounds entered</small></div><div class="stat"><strong id="avg">—</strong><small>Average multiplier</small></div><div class="stat"><strong id="median">—</strong><small>Median multiplier</small></div></div>
+<div class="result" id="distribution">Your descriptive statistics will appear here.</div>
+<div class="history" id="chips"></div>
+</section>
+<section class="panel">
+<h2>2. Verify a revealed server seed</h2><p class="muted">After a round/game reveals its server seed, hash that exact text with SHA-256 and compare it with the previously published hash.</p>
+<label for="seed">Revealed server seed</label><input id="seed" type="text" autocomplete="off" placeholder="Paste revealed seed text">
+<label for="hash">Published server seed hash (SHA-256)</label><input id="hash" type="text" autocomplete="off" placeholder="64 hexadecimal characters">
+<button id="verify">Verify SHA-256</button>
+<div class="result" id="verifyResult">Verification result will appear here.</div>
+<p class="muted">A matching hash checks that the revealed seed corresponds to the commitment. It does not reveal a future seed or prove a future multiplier. The game's exact published formula is needed to independently reproduce a completed round.</p>
+</section>
+</div>
+<section class="panel">
+<h2>3. What the numbers mean</h2>
+<table><thead><tr><th>Measure</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Average</td><td>Arithmetic mean of the results you entered.</td></tr>
+<tr><td>Median</td><td>Middle value after sorting the entered results.</td></tr>
+<tr><td>Below 2× / at least 2×</td><td>Historical proportions in this sample only; not the probability of the next round.</td></tr>
+<tr><td>SHA-256 match</td><td>Whether the revealed seed hashes to the published commitment.</td></tr>
+</tbody></table>
+<div class="warning">Past results do not make the next round “due” for a high multiplier. Do not use these statistics as betting signals or stake money you cannot afford to lose.</div>
+</section>
+</main>
+<footer>SHERU AI Analyzer · Runs in your browser · No account connection · No betting automation</footer>
+<script>
+const $=id=>document.getElementById(id);
+function parseValues(){return $('rounds').value.split(/[\s,;]+/).map(s=>s.trim().replace(/x$/i,'')).filter(Boolean).map(Number).filter(n=>Number.isFinite(n)&&n>=1)}
+function median(a){const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):NaN}
+$('analyze').onclick=()=>{const a=parseValues();$('count').textContent=a.length;$('avg').textContent=a.length?(a.reduce((s,n)=>s+n,0)/a.length).toFixed(2)+'×':'—';$('median').textContent=a.length?median(a).toFixed(2)+'×':'—';if(!a.length){$('distribution').textContent='Enter valid completed multipliers (1.00 or higher).';$('chips').replaceChildren();return}const low=a.filter(n=>n<2).length,high=a.length-low;$('distribution').textContent='In this sample: '+low+'/'+a.length+' ('+(100*low/a.length).toFixed(1)+'%) were below 2×; '+high+'/'+a.length+' ('+(100*high/a.length).toFixed(1)+'%) were 2× or higher. These are historical frequencies, not next-round odds.';$('chips').replaceChildren(...a.slice(-30).reverse().map(n=>{const s=document.createElement('span');s.className='chip';s.textContent=n.toFixed(2)+'×';return s}))};
+$('clear').onclick=()=>{$('rounds').value='';$('count').textContent='0';$('avg').textContent='—';$('median').textContent='—';$('distribution').textContent='Your descriptive statistics will appear here.';$('chips').replaceChildren()};
+$('verify').onclick=async()=>{const seed=$('seed').value,expected=$('hash').value.trim().toLowerCase();if(!seed||!/^[0-9a-f]{64}$/.test(expected)){$('verifyResult').textContent='Enter the revealed seed and a 64-character hexadecimal SHA-256 hash.';return}if(!crypto.subtle){$('verifyResult').textContent='Web Crypto is unavailable. Open this page on HTTPS in a modern browser.';return}try{const bytes=new TextEncoder().encode(seed),digest=await crypto.subtle.digest('SHA-256',bytes),actual=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');$('verifyResult').textContent=(actual===expected?'MATCH ✓':'NO MATCH ✕')+' — Calculated SHA-256: '+actual+'. Check that the seed text and hash were copied exactly.';$('verifyResult').style.borderColor=actual===expected?'#398c68':'#a05a54'}catch(e){$('verifyResult').textContent='Could not calculate the hash in this browser.'}};
+</script>
+</body></html>
