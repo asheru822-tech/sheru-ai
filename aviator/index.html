@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;
 <footer>SHERU AI Analyzer · Runs in your browser · No account connection · No betting automation</footer>
 <script>
 const $=id=>document.getElementById(id);
-function parseValues(){return $('rounds').value.split(/[\s,;]+/).map(s=>s.trim().replace(/x$/i,'')).filter(Boolean).map(Number).filter(n=>Number.isFinite(n)&&n>=1)}
+function parseValues(){return $('rounds').value.split(/[\s,;]+/).map(s=>s.trim().replace(/[x×]$/i,'')).filter(Boolean).map(Number).filter(n=>Number.isFinite(n)&&n>=1)}
 function median(a){const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):NaN}
 $('analyze').onclick=()=>{const a=parseValues();$('count').textContent=a.length;$('avg').textContent=a.length?(a.reduce((s,n)=>s+n,0)/a.length).toFixed(2)+'×':'—';$('median').textContent=a.length?median(a).toFixed(2)+'×':'—';if(!a.length){$('distribution').textContent='Enter valid completed multipliers (1.00 or higher).';$('chips').replaceChildren();return}const low=a.filter(n=>n<2).length,high=a.length-low;$('distribution').textContent='In this sample: '+low+'/'+a.length+' ('+(100*low/a.length).toFixed(1)+'%) were below 2×; '+high+'/'+a.length+' ('+(100*high/a.length).toFixed(1)+'%) were 2× or higher. These are historical frequencies, not next-round odds.';$('chips').replaceChildren(...a.slice(-30).reverse().map(n=>{const s=document.createElement('span');s.className='chip';s.textContent=n.toFixed(2)+'×';return s}))};
 $('clear').onclick=()=>{$('rounds').value='';$('count').textContent='0';$('avg').textContent='—';$('median').textContent='—';$('distribution').textContent='Your descriptive statistics will appear here.';$('chips').replaceChildren()};
