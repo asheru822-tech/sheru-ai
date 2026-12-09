@@ -23,7 +23,7 @@
 <div class="field"><label for="audience">Audience (optional)</label><input id="audience" placeholder="e.g. students, food lovers, beginners"></div>
 <div class="actions"><button class="btn" id="create">Create my video plan ↗</button><button class="btn secondary" id="clear">Clear</button></div>
 <div class="hint" style="margin-top:10px">Your API key stays on the server. Never paste it into this page.</div>
-<div class="output" id="output"><div class="head"><h2>2. Your video package</h2><span class="tag">AI result</span></div><div id="result"></div><div class="actions"><button class="btn secondary" id="download">Download plan (.txt)</button></div></div>
+<div class="output" id="output"><div class="head"><h2>2. Your video package</h2><span class="tag">AI result</span></div><div id="result"></div><div class="actions"><button class="btn secondary" id="download">Download plan (.txt)</button><button class="btn" id="renderVideo" type="button">Generate AI movie (uses credits)</button></div><p class="hint">AI video generation uses Magic Hour credits. Click only when you are ready to spend credits.</p></div>
 </section>
 <aside class="card"><div class="head"><h2>Your AI agent</h2><span class="tag">Single agent</span></div>
 <div class="agent"><div class="agenticon">✦</div><div><b>SHERU AI Creator</b><small>Research · Script · Scenes · YouTube SEO</small></div></div>
@@ -38,7 +38,7 @@ const API_BASE="https://sheru-ai-video-engine.onrender.com";
 const $=id=>document.getElementById(id);
 let downloadText="";
 function esc(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-async function health(){try{const r=await fetch(API_BASE+"/api/health");const d=await r.json();$("status").textContent=d.geminiConfigured?"● Gemini connected":"● Backend ready · API key needed";}catch{$("status").textContent="● AI server waking up";}}
+async function health(){try{const r=await fetch(API_BASE+"/api/health");const d=await r.json();$("status").textContent=d.geminiConfigured?"● Gemini connected":"● Backend ready · API key needed";if(d.videoConfigured){$("preview").innerHTML='<div><div class="play">✦</div><b>AI movie generation connected</b><p>Create a script first, then click Generate AI movie.</p></div>';}}catch{$("status").textContent="● AI server waking up";}}
 health();
 $("create").addEventListener("click",async()=>{
  const topic=$("topic").value.trim();if(topic.length<3){alert("Please enter a video topic.");$("topic").focus();return;}
@@ -57,11 +57,38 @@ $("create").addEventListener("click",async()=>{
    '<div class="resultblock"><h3>Scene-by-scene plan</h3>'+scenes.map((s,i)=>'<div class="scene"><b>Scene '+(i+1)+' · '+esc(s.time)+'</b><p><b>Visual:</b> '+esc(s.visual)+'</p><p><b>Narration:</b> '+esc(s.voiceover)+'</p><p><b>Caption:</b> '+esc(s.caption)+'</p><p><b>Video prompt:</b> '+esc(s.video_prompt)+'</p></div>').join("")+'</div>'+
    '<div class="resultblock"><h3>Hashtags</h3><p>'+esc((x.hashtags||[]).join(" "))+'</p></div>'+
    '<div class="resultblock"><h3>Before publishing · fact check</h3><p>'+esc((x.fact_check||[]).join("\n")||"Review the claims and visuals before publishing.")+'</p></div>';
-  $("preview").innerHTML='<div><div class="play">✓</div><b>Your production plan is ready</b><p>Download it and use it to create your video. MP4 rendering is not connected yet.</p></div>';
+  $("preview").innerHTML='<div><div class="play">✓</div><b>Your video plan is ready</b><p>Click “Generate AI movie” to create a realistic AI video. Magic Hour credits will be used.</p></div>';$("renderVideo").disabled=false;
   $("status").textContent="● SHERU AI completed";
  }catch(e){$("result").innerHTML='<div class="resultblock"><h3>Could not create plan</h3><p>'+esc(e.message)+'</p></div>';$("preview").innerHTML='<div><div class="play">!</div><b>Setup needed</b><p>'+esc(e.message)+'</p></div>';}
  finally{$("create").disabled=false;$("create").textContent="Create my video plan ↗";}
 });
 $("clear").addEventListener("click",()=>{["topic","audience"].forEach(id=>$(id).value="");$("output").style.display="none";downloadText="";});
-$("download").addEventListener("click",()=>{if(!downloadText)return;const blob=new Blob([downloadText],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sheru-ai-video-plan.txt";a.click();URL.revokeObjectURL(url);});
+
+$("renderVideo").addEventListener("click",async()=>{
+ if(!downloadText){alert("Create a video plan first.");return;}
+ const topic=$("topic").value.trim();
+ const scriptText=downloadText.slice(0,1600);
+ const prompt="Create a cinematic, realistic "+$("style").value+" video based on this idea. Topic: "+topic+". Production direction: "+scriptText+". Create coherent, visually compelling shots, natural movement, polished lighting, no text overlays, no logos.";
+ $("renderVideo").disabled=true;$("renderVideo").textContent="Starting AI movie…";
+ $("preview").innerHTML='<div><div class="play">…</div><b>Submitting to Magic Hour</b><p>Your AI movie job is starting. Please keep this page open.</p></div>';
+ try{
+  const start=await fetch(API_BASE+"/api/create-ai-video",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,seconds:5,aspect_ratio:$("format").value.includes("16:9")?"16:9":"9:16"})});
+  const job=await start.json();if(!start.ok)throw new Error(job.error||"Could not start video generation.");
+  $("preview").innerHTML='<div><div class="play">…</div><b>AI movie queued</b><p>Checking render status…</p><p class="meta">Project: '+esc(job.id)+'</p></div>';
+  let ready=null;
+  for(let i=0;i<60;i++){
+   await new Promise(resolve=>setTimeout(resolve,10000));
+   const check=await fetch(API_BASE+"/api/ai-video-status/"+encodeURIComponent(job.id));
+   const state=await check.json();if(!check.ok)throw new Error(state.error||"Video status check failed.");
+   if(state.status==="complete"&&state.download){ready=state.download;break;}
+   if(state.status==="error"||state.status==="canceled")throw new Error(state.error||"Magic Hour could not render this video.");
+   $("preview").innerHTML='<div><div class="play">…</div><b>Rendering your AI movie</b><p>Status: '+esc(state.status||"processing")+'. Please wait.</p><p class="meta">This can take several minutes.</p></div>';
+  }
+  if(!ready)throw new Error("The render is taking longer than expected. Your project is still in Magic Hour; try again later.");
+  $("preview").innerHTML='<div style="width:100%"><b>Your AI movie is ready!</b><video controls playsinline style="display:block;width:100%;max-height:420px;margin:12px 0;border-radius:10px;background:#000" src="'+esc(ready)+'"></video><a class="btn" style="display:inline-block;text-decoration:none" href="'+esc(ready)+'" target="_blank" rel="noopener">Open / download MP4</a></div>';
+  $("status").textContent="● AI movie ready";
+ }catch(e){$("preview").innerHTML='<div><div class="play">!</div><b>Video generation stopped</b><p>'+esc(e.message)+'</p></div>';}
+ finally{$("renderVideo").disabled=false;$("renderVideo").textContent="Generate AI movie (uses credits)";}
+});
+\n$("download").addEventListener("click",()=>{if(!downloadText)return;const blob=new Blob([downloadText],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sheru-ai-video-plan.txt";a.click();URL.revokeObjectURL(url);});
 </script></body></html>
