@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHERU AI POWER — 31-Agent Command Center</title>
+<title>SHERU AI POWER — 111-Role Command Center</title>
 <style>
 :root{color-scheme:dark;--bg:#08111f;--panel:#121f33;--line:#2b405e;--text:#f4f7ff;--muted:#a8b7cc;--accent:#79e5b6;--blue:#8bbaff}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#10213a,#080e18 65%);color:var(--text);font:15px/1.5 system-ui,Arial}header{padding:26px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);background:#0b1627}h1{margin:0;font-size:27px}header p,.muted{color:var(--muted)}main{max-width:1050px;margin:auto;padding:22px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}.section{margin-top:20px}.section h2{font-size:20px;margin:0 0 12px}.field{margin:10px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#091526;color:var(--text);font:inherit}textarea{min-height:90px;resize:vertical}button{border:0;border-radius:9px;background:var(--accent);color:#082017;padding:11px 15px;font-weight:700;cursor:pointer;margin:4px 5px 4px 0}button.alt{background:#293e5c;color:var(--text)}.chat{min-height:130px;max-height:310px;overflow:auto;background:#091526;border:1px solid var(--line);border-radius:11px;padding:12px;margin:12px 0}.bubble{padding:10px 12px;border-radius:10px;margin:7px 0;white-space:pre-wrap}.assistant{background:#1b3048}.user{background:#174333;margin-left:10%}.notice{border-left:3px solid #e7c16e;background:#2b2518;color:#f5e7c5;padding:12px;border-radius:7px;font-size:13px}.result{white-space:pre-wrap;background:#091526;padding:12px;border-radius:9px;margin-top:10px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}@media(max-width:560px){h1{font-size:22px}}
@@ -17,9 +17,9 @@
 </style>
 </head>
 <body>
-<header><h1>🦁 SHERU AI POWER</h1><p>31-role AI command center • 25 specialist agents, 5 managers and 1 main manager</p></header>
+<header><h1>🦁 SHERU AI POWER</h1><p>111-role AI command center • 100 specialist agents, 10 managers and 1 main manager</p></header>
 <div id="root"></div>
-<footer>SHERU AI POWER • 31-role demo command center • Independent tool</footer>
+<footer>SHERU AI POWER • 111-role agent command center • Independent tool</footer>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -42,39 +42,18 @@ function App(){
  const [task,setTask]=useState('');
  const [agentResult,setAgentResult]=useState('');
  const managerData=[
-  {name:'Business & Growth',icon:'📈',desc:'Business planning, market research, sales and finance.'},
-  {name:'Affiliate & Commerce',icon:'🛍️',desc:'Affiliate campaigns, products, promotions, orders and delivery.'},
-  {name:'Content & Media',icon:'🎬',desc:'Social media, YouTube, video, writing and image concepts.'},
-  {name:'Technology & Web',icon:'💻',desc:'Website building, coding, SEO, data and translation.'},
-  {name:'Customer & Marketing',icon:'🤝',desc:'Customer support, WhatsApp, advertising and email.'}
+  {name:'Business & Growth',icon:'📈',desc:'Business planning, market research, sales and finance.',agents:['Business Strategy Agent','Business Ideas Agent','Market Research Agent','Competitor Analysis Agent','Sales Planning Agent','Pricing Strategy Agent','Finance Planning Agent','Startup Coach Agent','Risk Review Agent','Growth Strategy Agent']},
+  {name:'Affiliate & Commerce',icon:'🛍️',desc:'Affiliate campaigns, product discovery, promotion and commerce.',agents:['Affiliate Programme Agent','Affiliate Link Checker Agent','Product Research Agent','Product Comparison Agent','Product Description Agent','Offer Finder Agent','Commission Rules Agent','Marketplace Listing Agent','Shopping Assistant Agent','Commerce Strategy Agent']},
+  {name:'Content & Media',icon:'🎬',desc:'YouTube, social media, video scripts, writing and creative concepts.',agents:['YouTube Strategy Agent','Shorts Script Agent','Video Script Agent','Video Editing Planner Agent','Social Media Planner Agent','Caption Writer Agent','Blog Writer Agent','Storytelling Agent','Thumbnail Prompt Agent','Content Calendar Agent']},
+  {name:'Technology & Web',icon:'💻',desc:'Website planning, frontend, backend, coding and technical support.',agents:['Website Builder Agent','Frontend Coding Agent','Backend Coding Agent','HTML CSS Agent','JavaScript Agent','Bug Fixing Agent','App Planning Agent','Database Planner Agent','API Integration Agent','Technical Documentation Agent']},
+  {name:'Marketing & SEO',icon:'📣',desc:'Search visibility, campaigns, audience research and advertising copy.',agents:['SEO Keyword Agent','SEO Audit Planner Agent','Google Ads Planner Agent','Social Ads Planner Agent','Campaign Strategy Agent','Brand Positioning Agent','Audience Research Agent','Email Campaign Agent','Conversion Copy Agent','Marketing Analytics Agent']},
+  {name:'Customer Support',icon:'🤝',desc:'Customer replies, FAQs, service quality and support workflows.',agents:['Customer Reply Agent','FAQ Builder Agent','Complaint Resolution Agent','Support Quality Agent','Customer Onboarding Agent','Feedback Analysis Agent','WhatsApp Reply Writer Agent','Help Centre Agent','Retention Assistant Agent','Escalation Triage Agent']},
+  {name:'Finance & Reports',icon:'💰',desc:'Budgets, expense organization, financial summaries and reporting.',agents:['Budget Planner Agent','Expense Tracker Agent','Revenue Report Agent','Profit Calculator Agent','Invoice Draft Agent','Cash Flow Planner Agent','Sales Report Agent','KPI Dashboard Planner Agent','Cost Reduction Agent','Monthly Summary Agent']},
+  {name:'E-commerce & Delivery',icon:'🚚',desc:'Store operations, inventory, order workflows and delivery support.',agents:['Store Setup Agent','Product Catalogue Agent','Inventory Planner Agent','Order Workflow Agent','Delivery Status Assistant','Returns Policy Agent','Supplier Research Agent','Local Store Growth Agent','Customer Order Update Agent','Fulfilment Planner Agent']},
+  {name:'AI & Data Analysis',icon:'🧠',desc:'AI task design, research synthesis, data interpretation and language.',agents:['AI Research Agent','Data Analysis Agent','Spreadsheet Assistant Agent','Survey Analysis Agent','Trend Analysis Agent','Report Summarizer Agent','Hindi Translation Agent','English Editor Agent','Fact Checking Assistant','Knowledge Organizer Agent']},
+  {name:'Automation & Management',icon:'⚙️',desc:'Task routing, workflow design, quality checks and project coordination.',agents:['Workflow Designer Agent','Task Scheduler Agent','Project Manager Agent','Quality Checker Agent','Process Documentation Agent','Automation Planner Agent','Team Coordinator Agent','Daily Operations Agent','Approval Gatekeeper Agent','Performance Monitor Agent']}
  ];
- const agentData=[
-  {name:'AI Business Agent',icon:'💼',manager:'Business & Growth',desc:'Draft business plans and practical next steps.'},
-  {name:'AI Earning Ideas Agent',icon:'💡',manager:'Business & Growth',desc:'Explore realistic income ideas and risks.'},
-  {name:'Market Research Agent',icon:'🔎',manager:'Business & Growth',desc:'Create a market and competitor research checklist.'},
-  {name:'Sales Agent',icon:'📊',manager:'Business & Growth',desc:'Prepare sales scripts and follow-up plans.'},
-  {name:'Finance Tracker Agent',icon:'💰',manager:'Business & Growth',desc:'Organize budgets, costs and manual income records.'},
-  {name:'Affiliate Marketing Agent',icon:'🔗',manager:'Affiliate & Commerce',desc:'Plan affiliate programme applications and disclosures.'},
-  {name:'Product Research Agent',icon:'📦',manager:'Affiliate & Commerce',desc:'Compare product demand, pricing and suitability.'},
-  {name:'Product Promotion Agent',icon:'📣',manager:'Affiliate & Commerce',desc:'Write product descriptions and promotional copy.'},
-  {name:'Order Management Agent',icon:'🧾',manager:'Affiliate & Commerce',desc:'Design order tracking and fulfilment checklists.'},
-  {name:'Delivery Support Agent',icon:'🚚',manager:'Affiliate & Commerce',desc:'Plan delivery workflows and customer updates.'},
-  {name:'Social Media Agent',icon:'📱',manager:'Content & Media',desc:'Create a social posting calendar and captions.'},
-  {name:'YouTube Agent',icon:'▶️',manager:'Content & Media',desc:'Draft video titles, descriptions and publishing plans.'},
-  {name:'Video Creation Agent',icon:'🎥',manager:'Content & Media',desc:'Prepare video scripts, scenes and editing plans.'},
-  {name:'Content Writing Agent',icon:'✍️',manager:'Content & Media',desc:'Write articles, posts and website copy.'},
-  {name:'Image Creation Agent',icon:'🖼️',manager:'Content & Media',desc:'Develop image concepts and generation prompts.'},
-  {name:'Website Builder Agent',icon:'🌐',manager:'Technology & Web',desc:'Plan pages, navigation and website features.'},
-  {name:'Coding Agent',icon:'🧑‍💻',manager:'Technology & Web',desc:'Help write, review and troubleshoot code.'},
-  {name:'SEO Agent',icon:'🔍',manager:'Technology & Web',desc:'Prepare keywords, page titles and SEO checklists.'},
-  {name:'Data Analysis Agent',icon:'📈',manager:'Technology & Web',desc:'Analyze data supplied by you and summarize findings.'},
-  {name:'Translation Agent',icon:'🌍',manager:'Technology & Web',desc:'Translate and adapt text between languages.'},
-  {name:'Customer Support Agent',icon:'🎧',manager:'Customer & Marketing',desc:'Draft helpful customer replies and FAQs.'},
-  {name:'WhatsApp Marketing Agent',icon:'💬',manager:'Customer & Marketing',desc:'Prepare consent-based WhatsApp message campaigns.'},
-  {name:'Advertisement Agent',icon:'📢',manager:'Customer & Marketing',desc:'Draft ad copy and campaign testing ideas.'},
-  {name:'Email Assistant Agent',icon:'📧',manager:'Customer & Marketing',desc:'Write customer and business emails.'},
-  {name:'Workflow Automation Agent',icon:'⚙️',manager:'Customer & Marketing',desc:'Map repeatable workflows and automation steps.'}
- ];
+ const agentData=managerData.flatMap(m=>m.agents.map((name,i)=>({name,icon:m.icon,manager:m.name,desc:m.desc+' Specialist '+(i+1)+' of 10.'})));
  function runAgent(){
   if(!selectedAgent){setAgentResult('Please select one specialist agent first.');return;}
   if(!task.trim()){setAgentResult('Please enter a task.');return;}
@@ -124,13 +103,13 @@ function App(){
   <section className="section panel"><h2>Promotional message writer</h2><div className="field"><label>Product or offer name</label><input value={product} onChange={e=>setProduct(e.target.value)} placeholder="Example: food delivery offer"/></div><button onClick={makePromo}>Create message</button>{promo&&<div className="result">{promo}<br/><button className="alt" onClick={()=>navigator.clipboard?.writeText(promo)}>Copy message</button></div>}</section>
   <section className="section panel"><h2>Manual earnings record</h2><div className="field"><label>Confirmed commission amount (₹)</label><input id="amount" type="number" min="0" step="0.01" placeholder="0.00"/></div><button onClick={()=>{const n=Number(document.getElementById('amount').value);if(n>0){setEarned(v=>v+n);document.getElementById('amount').value='';}else setStatus('Enter an amount greater than zero.')}}>Add commission</button><button className="alt" onClick={()=>{if(confirm('Reset local click count?'))setClicks(0)}}>Reset clicks</button></section>
 
-  <section className="section panel" id="agent-command-center"><h2>31-Agent Command Center</h2>
+  <section className="section panel" id="agent-command-center"><h2>111-Role Command Center</h2>
    <div className="main-manager"><span className="pill">MAIN MANAGER • OVERALL COORDINATION</span><h2>🤖 Main AI Manager</h2><p className="muted">Receives your request, routes it to the right department manager and coordinates the specialist agents. This first version demonstrates routing with built-in task plans; it is not yet connected to live AI services.</p></div>
-   <h2>Five Department Managers</h2>
+   <h2>Ten Department Managers</h2>
    <div className="agent-grid" style={{marginBottom:18}}>
-    {managerData.map(m=><div className="agent-card manager-card" key={m.name}><span className="pill">DEPARTMENT MANAGER</span><h3>{m.icon} {m.name}</h3><p>{m.desc}</p><b className="small">Supervises 5 specialist agents</b></div>)}
+    {managerData.map(m=><div className="agent-card manager-card" key={m.name}><span className="pill">DEPARTMENT MANAGER</span><h3>{m.icon} {m.name}</h3><p>{m.desc}</p><b className="small">Supervises 10 specialist agents</b></div>)}
    </div>
-   <h2>25 Specialist Agents</h2>
+   <h2>100 Specialist Agents</h2>
    <div className="field"><label>Choose a department</label><select value={department} onChange={e=>setDepartment(e.target.value)}><option value="All">All departments</option>{managerData.map(m=><option key={m.name} value={m.name}>{m.name}</option>)}</select></div>
    <div className="agent-grid">{agentData.filter(a=>department==='All'||a.manager===department).map(a=><div className="agent-card" key={a.name}><span className="pill">{a.manager}</span><h3>{a.icon} {a.name}</h3><p>{a.desc}</p><button className="alt" onClick={()=>{setSelectedAgent(a.name);setTask('');setAgentResult('')}}>Select agent</button></div>)}</div>
    <div className="section" style={{borderTop:'1px solid var(--line)',paddingTop:16}}><h2>Assign a task</h2><p className="muted">Select an agent, describe the task and get a starter checklist.</p>
@@ -139,7 +118,7 @@ function App(){
     <button onClick={runAgent}>Run task plan</button>{agentResult&&<div className="result">{agentResult}</div>}
    </div>
   </section>
-\n  <section className="section notice"><b>Important:</b> This first version saves data in this browser only. It does not log into Swiggy/Zomato, fetch orders, verify commissions, or automatically generate income. Never share OTPs, UPI PINs or passwords. Use only campaigns and tracking links approved by the affiliate programme.</section>
+\n  <section className="section notice"><b>Important:</b> This version saves affiliate data in this browser only. It does not log into Swiggy/Zomato, fetch orders, verify commissions, or automatically generate income. Never share OTPs, UPI PINs or passwords. Use only campaigns and tracking links approved by the affiliate programme.</section>
  </main>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
