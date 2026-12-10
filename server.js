@@ -1,0 +1,20 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+const PORT = process.env.PORT || 3000;
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+const managers = ['Research & Trends','Topic & Audience','Script & Story','Hindi & Translation','Visual Planning','Voice & Captions','Editing & Timing','SEO & Thumbnails','Quality & Safety','Publishing & Analytics'];
+const agents = managers.flatMap((manager, group) => Array.from({ length: 20 }, (_, i) => ({ id: group * 20 + i + 1, manager, role: ['researcher','planner','writer','reviewer','specialist'][i % 5] + '-' + String(i + 1).padStart(2, '0') })));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'SHERU AI', configuredAgentRoles: agents.length, mode: 'starter-demo' }));
+app.get('/api/agents', (_req, res) => res.json({ total: agents.length, managers: managers.map((name, i) => ({ id: i + 1, name, specialistCount: 20 })), agents }));
+app.post('/api/generate', (req, res) => {
+ const { topic, format = 'short', language = 'Hindi', channel = 'SHERU Ai' } = req.body || {};
+ if (typeof topic !== 'string' || !topic.trim()) return res.status(400).json({ error: 'A video topic is required.' });
+ const clean = topic.trim().slice(0, 180), isShort = format === 'short';
+ const title = clean.length > 65 ? clean.slice(0, 62) + '...' : clean;
+ const script = ['SHERU AI — VIDEO PLAN','Topic: ' + clean,'Format: ' + (isShort ? 'YouTube Short (9:16)' : 'Long YouTube video'),'Language: ' + language,'Channel: ' + (channel || 'SHERU Ai'),'','TITLE IDEA',title + (isShort ? ' 🔥 #Shorts' : ''),'','HOOK',language === 'English' ? 'Wait until you see this! Today we explore ' + clean + '.' : 'आज हम जानेंगे ' + clean + ' के बारे में। अंत तक जरूर देखिए!','','SCENE PLAN','1. Hook: show the most interesting visual for 2–3 seconds.','2. Introduction: explain what viewers will learn.','3. Main section: show 3 clear steps or key facts with matching visuals.','4. Payoff: reveal the result or most useful takeaway.','5. Call to action: ask viewers to like, subscribe and comment.','','PRODUCTION CHECKLIST','- Create original visuals or use properly licensed assets.','- Record or generate narration in the selected language.','- Add readable captions and licensed/original background music.','- Review factual accuracy, rights and audio levels.','- Create thumbnail, description and relevant hashtags.','','PUBLISHING','Status: DRAFT ONLY — no video file rendered and nothing uploaded.','Destination: ' + (channel || 'SHERU Ai'),'A human must review and approve the final video before upload.'].join('\n');
+ res.json({ id: Date.now().toString(36), topic: clean, format: isShort ? 'Short' : 'Long video', language, channel: channel || 'SHERU Ai', title, summary: 'Script outline and production checklist prepared. Final video generation and upload are not connected yet.', script, status: 'draft' });
+});
+app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.listen(PORT, () => console.log('SHERU AI listening on ' + PORT));
